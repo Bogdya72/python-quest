@@ -41,16 +41,7 @@ export const useGameStore = create(
         }
         
         set({ xp: remainingXP, level: newLevel })
-        
-        // Сохраняем сразу в localStorage для надежности
-        try {
-          const storage = localStorage
-          const currentData = JSON.parse(storage.getItem('python-quest-storage') || '{}')
-          currentData.state = { ...currentData.state, xp: remainingXP, level: newLevel }
-          storage.setItem('python-quest-storage', JSON.stringify(currentData))
-        } catch (e) {
-          // Игнорируем ошибки localStorage
-        }
+        console.log('XP added:', amount, 'Total XP:', remainingXP, 'Level:', newLevel)
       },
       
       addCodeLines: (lines) => {
@@ -107,6 +98,7 @@ export const useGameStore = create(
       completeMission: (locationId, missionId) => {
         const { completedMissions, addXP, unlockedLocations, updateLocationStats } = get()
         const missionKey = `${locationId}-${missionId}`
+        console.log('Completing mission:', missionKey)
         
         if (!completedMissions.includes(missionKey)) {
           const location = locations.find(l => l.id === locationId)
@@ -116,9 +108,8 @@ export const useGameStore = create(
             addXP(mission.xpReward)
             updateLocationStats(locationId, missionId)
             const newCompletedMissions = [...completedMissions, missionKey]
-            set({ 
-              completedMissions: newCompletedMissions
-            })
+            set({ completedMissions: newCompletedMissions })
+            console.log('Mission completed! New completed:', newCompletedMissions)
             
             const locationMissions = location.missions
             const completedInLocation = newCompletedMissions.filter(m => 
@@ -131,6 +122,7 @@ export const useGameStore = create(
                 const nextLocation = locations[currentIndex + 1].id
                 if (!unlockedLocations.includes(nextLocation)) {
                   set({ unlockedLocations: [...unlockedLocations, nextLocation] })
+                  console.log('New location unlocked:', nextLocation)
                 }
               }
             }
@@ -138,12 +130,25 @@ export const useGameStore = create(
         }
       },
       
-      setCurrentScreen: (screen) => set({ currentScreen: screen }),
-      setSelectedLocation: (locationId) => set({ selectedLocation: locationId }),
+      setCurrentScreen: (screen) => {
+        console.log('setCurrentScreen:', screen)
+        set({ currentScreen: screen })
+      },
+      setSelectedLocation: (locationId) => {
+        console.log('setSelectedLocation:', locationId)
+        set({ selectedLocation: locationId })
+      },
       setSelectedMission: (mission) => set({ selectedMission: mission }),
       toggleSound: () => set((state) => ({ soundEnabled: !state.soundEnabled })),
-      setTheme: (theme) => set({ theme }),
-      loadProgress: () => {},
+      setTheme: (theme) => {
+        console.log('setTheme:', theme)
+        set({ theme })
+      },
+      loadProgress: () => {
+        console.log('Loading from localStorage...')
+        const saved = localStorage.getItem('python-quest-storage')
+        console.log('Saved data exists:', !!saved)
+      },
     }),
     {
       name: 'python-quest-storage',

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import ReactMarkdown from 'react-markdown'
-import { ChevronLeftIcon, ChevronRightIcon, SparklesIcon, LightBulbIcon } from '@heroicons/react/24/solid'
+import { ChevronLeftIcon, ChevronRightIcon, SparklesIcon, LightBulbIcon, CodeBracketIcon } from '@heroicons/react/24/solid'
 import { useGameStore } from '../store/gameStore'
 import { locations } from '../data/locations'
 import { useAudio } from '../hooks/useAudio'
